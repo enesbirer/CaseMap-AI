@@ -1,131 +1,116 @@
-# 🧠⚖️ CaseMap AI
+# CaseMap AI
 
-> **Transform Legal Chaos Into Clear Legal Action**  
-> AI-powered legal case analysis and legal roadmap platform.
+CaseMap AI is an experimental LegalTech project that explores how unstructured case descriptions and supporting documents can be organized into a structured case view.
 
----
+The backend accepts text and uploaded files for analysis, and returns structured information such as legal category, involved actors, claims, risk indicators and timeline events. The project is intended as a legal-information and case-organization aid—not as a replacement for a qualified lawyer.
 
-# 🚀 About The Project
+> **Important:** This project does not provide legal advice. AI-generated classifications and suggested next steps can be incomplete or incorrect and must be checked by a qualified professional.
 
-CaseMap AI is an advanced LegalTech platform that transforms unstructured legal stories into structured legal insights using Artificial Intelligence.
+## Current workflow
 
-Users can describe their legal problems naturally through text, voice, or uploaded documents.  
-The system then:
+- Submit a case description for analysis
+- Upload supporting files for text extraction and analysis
+- Organize extracted actors, claims and timeline events
+- Retrieve relevant context through the project's embedding and vector-search components
+- Store and manage cases through authenticated API routes
 
-- analyzes the legal context,
-- extracts entities,
-- identifies legal categories,
-- structures the case,
-- generates legal roadmaps,
-- tracks hearings and deadlines,
-- and provides AI-powered legal guidance.
+The repository is under active development; the exact behaviour depends on the configured language model and local services.
 
-This is **NOT** a chatbot.  
-CaseMap AI is an intelligent legal decision-support system.
+## Architecture and stack
 
----
+| Component | Technologies |
+| --- | --- |
+| Frontend | Next.js, React, TypeScript |
+| UI | Tailwind CSS, Radix UI, Zustand, React Query |
+| Backend API | Python, FastAPI, Pydantic |
+| Persistence | SQLAlchemy (async), PostgreSQL |
+| Retrieval | Sentence Transformers, FAISS |
+| LLM providers | Ollama or OpenAI-compatible API |
+| File processing | pypdf, python-docx |
+| API safeguards | JWT authentication, request logging, rate limiting |
 
-# ✨ Core Features
+## Repository structure
 
-## 🧠 AI-Powered Legal Analysis
-- Natural language legal case understanding
-- Legal entity extraction
-- Legal category classification
-- Risk level analysis
-- AI-generated legal recommendations
+```text
+CaseMap-AI/
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── ai/
+│   │   ├── config/
+│   │   ├── database/
+│   │   ├── models/
+│   │   └── services/
+│   └── requirements.txt
+└── frontend/
+    ├── app/
+    ├── components/
+    └── package.json
+```
 
----
+## Run locally
 
-## ⚖️ Legal Roadmap Generation
-Generate structured legal process guidance such as:
+### Prerequisites
 
-- required legal steps
-- recommended actions
-- legal timelines
-- required documents
-- urgency indicators
-
----
-
-## 🏛️ Court & Hearing Tracking
-- Hearing date management
-- Court process tracking
-- AI-generated reminders
-- Deadline notifications
-- Legal timeline visualization
-
----
-
-## 📂 Smart Document Analysis
-Upload:
-- PDF
-- DOCX
-- TXT
-
-The system automatically:
-- extracts text,
-- summarizes documents,
-- identifies legal entities,
-- and analyzes legal relevance.
-
----
-
-## 🔍 Semantic Legal Search
-Powered by:
-- Vector Embeddings
-- FAISS
-- RAG Architecture
-
-Allows intelligent legal retrieval and contextual recommendations.
-
----
-
-# 🖥️ Tech Stack
-
-## Frontend
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- shadcn/ui
-- Zustand
-- React Query
-
----
-
-## Backend
-- FastAPI
+- Python 3.11 or a compatible version
+- Node.js and npm
 - PostgreSQL
-- SQLAlchemy
-- JWT Authentication
-- Docker
+- An LLM provider: Ollama locally or an OpenAI-compatible API
 
----
-
-## AI & NLP
-- OpenAI GPT-4o
-- Sentence Transformers
-- FAISS Vector Database
-- NLP Pipelines
-- Entity Extraction
-- Legal Classification
-
----
-
-# 🏗️ System Architecture
+### 1. Backend
 
 ```bash
-User Input
-   ↓
-AI Analysis Pipeline
-   ↓
-Entity Extraction
-   ↓
-Legal Classification
-   ↓
-Vector Retrieval (FAISS)
-   ↓
-Recommendation Engine
-   ↓
-Legal Roadmap Output
+cd backend
+python -m venv .venv
+```
+
+Activate the environment:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+On macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the settings used by `app/config/settings.py` in a local `.env` file. At minimum, provide a database URL and a strong `JWT_SECRET_KEY`. Configure the selected LLM provider and its endpoint or API key as needed.
+
+Start the API from the `backend/` directory:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The interactive API documentation is exposed at `/api/v1/docs`.
+
+### 2. Frontend
+
+In a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Next.js (normally `http://localhost:3000`). Configure the frontend API endpoint to match the backend environment.
+
+## Responsible use
+
+- Do not treat AI output as legal advice or a guaranteed interpretation of law.
+- Review all generated timelines, classifications and suggested steps.
+- Do not upload confidential case documents to an untrusted or public deployment.
+- Keep database credentials and API keys outside version control.
+
+## Project status
+
+Prototype / active development. Setup, provider support and application workflows may evolve as the project progresses.
